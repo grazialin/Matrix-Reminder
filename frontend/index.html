@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Matrix Reminder</title>
+</head>
+<body>
+
+<canvas id="matrix-rain"></canvas>
+
+<div id="app">
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-logo">
+      <span class="logo-bracket">[</span>
+      <span data-i18n="appTitle">MATRIX REMINDER</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <div class="header-right">
+      <div class="header-clock" id="header-clock">00:00:00</div>
+      <button class="btn-icon" id="lang-btn" title="Language">EN</button>
+      <button class="btn-icon" id="settings-btn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- ── Settings Dropdown ── -->
+  <div class="settings-panel hidden" id="settings-panel">
+    <div class="settings-title" data-i18n="settings">SETTINGS</div>
+    <div class="settings-row">
+      <span class="settings-label" data-i18n="sound">ALERT SOUND</span>
+      <select class="settings-select" id="sound-select"></select>
+      <button class="btn-sm" id="btn-test-sound" data-i18n="test">TEST</button>
+    </div>
+  </div>
+
+  <!-- ── Main panels ── -->
+  <main class="main">
+
+    <!-- Active tasks -->
+    <div class="panel">
+      <div class="panel-title" data-i18n="scheduledTasks">&gt; SCHEDULED TASKS</div>
+      <div class="reminder-list" id="active-list">
+        <div class="empty-state" id="empty-active">
+          <div class="empty-icon">⬡</div>
+          <div data-i18n="noTasks">NO ACTIVE REMINDERS</div>
+          <div class="empty-sub" data-i18n="noTasksSub">Press [ + ADD ] to initialize a new task</div>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button class="btn" id="add-btn" data-i18n="addBtn">[ + ADD REMINDER ]</button>
+        <span class="hint-text" data-i18n="keyHint">n = new &nbsp;|&nbsp; del = delete &nbsp;|&nbsp; esc = cancel</span>
+      </div>
+    </div>
+
+    <!-- Historical tasks (collapsible) -->
+    <div class="panel panel-history" id="history-panel">
+      <div class="panel-title panel-title-clickable" id="history-toggle">
+        <span data-i18n="historicalTasks">&gt; HISTORICAL TASKS</span>
+        <span class="history-count" id="history-count"></span>
+        <span class="collapse-arrow" id="collapse-arrow">▼</span>
+        <button class="btn-sm btn-clear" id="btn-clear-history" data-i18n="clearHistory">[ CLEAR ]</button>
+      </div>
+      <div class="reminder-list" id="history-list" style="display:none">
+        <div class="empty-state" id="empty-history">
+          <div class="empty-icon" style="font-size:1.2rem">◌</div>
+          <div data-i18n="noHistory">NO HISTORICAL RECORDS</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADD REMINDER MODAL
+══════════════════════════════════════ -->
+<div class="overlay hidden" id="add-modal">
+  <div class="modal">
+    <div class="modal-title" data-i18n="newTask">&gt;&gt; INITIALIZE NEW TASK &lt;&lt;</div>
+    <div class="modal-line"></div>
+
+    <div class="form-group">
+      <label class="form-label" data-i18n="labelTitle">▸ TITLE</label>
+      <input class="form-input" id="input-title" type="text"
+             data-i18n-ph="phTitle" placeholder="Task identifier..." autocomplete="off"/>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" data-i18n="labelTime">▸ TRIGGER TIME</label>
+      <!-- iOS-style drum picker -->
+      <div class="drum-picker-wrap">
+        <div class="drum-picker" id="drum-picker">
+          <div class="drum-col" id="drum-year"></div>
+          <div class="drum-sep">-</div>
+          <div class="drum-col" id="drum-month"></div>
+          <div class="drum-sep">-</div>
+          <div class="drum-col" id="drum-day"></div>
+          <div class="drum-sep" style="margin:0 10px"> </div>
+          <div class="drum-col" id="drum-hour"></div>
+          <div class="drum-sep">:</div>
+          <div class="drum-col" id="drum-minute"></div>
+        </div>
+        <!-- highlight bar -->
+        <div class="drum-highlight"></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" data-i18n="labelDesc">▸ DESCRIPTION <span class="form-hint" data-i18n="optional">(optional)</span></label>
+      <input class="form-input" id="input-desc" type="text"
+             data-i18n-ph="phDesc" placeholder="Additional data..." autocomplete="off"/>
+    </div>
+
+    <div class="form-error hidden" id="form-error"></div>
+
+    <div class="modal-actions">
+      <button class="btn" id="btn-confirm" data-i18n="confirm">[ CONFIRM ]</button>
+      <button class="btn btn-secondary" id="btn-cancel" data-i18n="cancel">[ CANCEL ]</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ALERT OVERLAY
+══════════════════════════════════════ -->
+<div class="overlay hidden" id="alert-overlay">
+  <div class="alert-box">
+    <pre class="alert-ascii" id="alert-ascii"></pre>
+    <div class="alert-tag" data-i18n="alertTag">&gt;&gt; REMINDER TRIGGERED &lt;&lt;</div>
+    <div class="alert-title" id="alert-title"></div>
+    <div class="alert-time"  id="alert-time"></div>
+    <div class="alert-desc"  id="alert-desc"></div>
+    <button class="btn btn-alert" id="btn-dismiss" data-i18n="dismiss">[ PRESS ANY KEY TO DISMISS ]</button>
+  </div>
+</div>
+
+<script src="./src/main.js" type="module"></script>
+</body>
+</html>

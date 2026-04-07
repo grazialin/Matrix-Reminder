@@ -1,0 +1,10 @@
+build/bin
+node_modules
+frontend/dist
+changeme/
+.DS_Store
+*.exe
+*.test
+*.out
+.idea/
+.vscode/
